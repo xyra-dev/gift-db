@@ -38,7 +38,6 @@ Halaman web untuk menyusun gift TikTok LIVE menjadi layout PNG (vertikal/horizon
 - [ ] WebView/browser HP lama (tombol unduh bisa tidak jalan, fallback tekan-lama sudah disiapkan)
 - [ ] Teks sangat panjang di slot sempit bisa mengecil berlebihan
 - [ ] Katalog gift berbeda per akun/region dan bisa berubah. Id yang tersimpan di slot bisa tidak ketemu setelah katalog di-refresh (slot tampil kosong).
-- [ ] Halaman belum ada di navbar situs mana pun
 
 ## Usulan pengembangan (belum diputuskan)
 
@@ -63,20 +62,12 @@ Halaman web untuk menyusun gift TikTok LIVE menjadi layout PNG (vertikal/horizon
 - Tombol "Tambah ke layout" langsung dari kartu di Katalog Gift
 - Tautan dari panduan/FAQ ("Cara Pakai")
 
-## Rencana: menu navbar (belum dikerjakan, dicatat 2026-12-13)
+## Menu navbar (selesai 2026-12-13)
 
-**Masalah:** di HP (lebar ≤ 600px) navbar web utama berupa satu baris yang digeser ke samping dengan scrollbar disembunyikan, jadi menu di ujung tidak kelihatan dan orang bingung.
-
-**Rencana:**
-1. Di HP, ganti deretan menu dengan tombol ☰ yang membuka daftar semua menu. Di PC tetap deretan.
-2. Tambah menu "Layout Gift" di sebelah "Katalog Gift".
-3. Menyusul: dua kartu di Home, "Katalog Gift" dan "Layout Gift".
-
-**Lokasi yang diubah (navbar harus sama):**
-- `..\website\docs\`: `index.html`, `cara-pakai/`, `download/`, `faq/`, `changelog/`, dan `assets/style.css`
-- `gift-db\docs\`: `index.html`, `layout.html`, `style.css` (naikkan `?v=` di kedua halaman)
-
-**Urutan:** push halaman layout dulu dan tes di HP, baru pasang menu. Cek lokal dengan Ctrl+Shift+M sebelum push.
+- [x] Menu ☰ tanpa JS di lebar ≤ 980px, di kedua situs
+- [x] Menu "Layout Gift" di kedua situs
+- [x] Dua tautan alat di Home web utama ("Alat di browser")
+- [ ] Tes di HP asli lewat URL publik
 
 ## Checklist sebelum rilis publik
 

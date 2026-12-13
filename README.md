@@ -84,7 +84,7 @@ JS gagal dimuat dalam 5 detik.
 
 ### Gift Layout Generator
 
-Halaman `docs/layout.html` (URL: `<situs>/layout.html`) untuk menyusun gift jadi gambar PNG: pilih gift dari katalog, atur grid (kolom × baris, maksimal 6×6), orientasi (vertikal, horizontal, kotak), teks per gift, badge jumlah coin (opsional), lalu unduh. Background PNG selalu transparan. Halaman terpisah dari katalog (JS dan CSS khusus inline) yang memakai `gifts.json` dan `style.css` yang sama. Belum ada di navbar. Roadmap dan catatan teknis: [`ROADMAP-LAYOUT-GENERATOR.md`](./ROADMAP-LAYOUT-GENERATOR.md).
+Halaman `docs/layout.html` (URL: `<situs>/layout.html`) untuk menyusun gift jadi gambar PNG: pilih gift dari katalog, atur grid (kolom × baris, maksimal 6×6), orientasi (vertikal, horizontal, kotak), teks per gift, badge jumlah coin (opsional), lalu unduh. Background PNG selalu transparan. Halaman terpisah dari katalog (JS dan CSS khusus inline) yang memakai `gifts.json` dan `style.css` yang sama. Ada di navbar sebagai "Layout Gift". Roadmap dan catatan teknis: [`ROADMAP-LAYOUT-GENERATOR.md`](./ROADMAP-LAYOUT-GENERATOR.md).
 
 ## Format `data/gifts.json`
 
