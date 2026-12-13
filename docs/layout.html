@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Layout Gift — Xyra Streamer Hub</title>
+    <title>Layout Gift Generator — Xyra Streamer Hub</title>
     <meta name="description" content="Susun gift TikTok LIVE jadi layout PNG: pilih gift, atur grid, orientasi, warna, dan teks, lalu unduh sebagai gambar." />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/png" href="./assets/favicon-64.png" />
@@ -24,7 +24,6 @@
       @media (max-width: 899px) {
         .lg-wrap { display: flex; flex-direction: column; }
         .lg-main { order: -1; }
-        .catalog-hero .lead { display: none; }
         #cv { max-height: 46vh; }
         #out { width: auto; max-width: 100%; max-height: 46vh; margin-left: auto; margin-right: auto; }
       }
@@ -56,6 +55,24 @@
       .lg-gi { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px; color: var(--text); cursor: pointer; font: inherit; font-size: 0.72rem; line-height: 1.25; }
       .lg-gi img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; }
       .lg-gi .lg-c { color: var(--muted); }
+      /* pembuka ringkas supaya alatnya langsung kelihatan */
+      .catalog-hero.lg-hero { padding-top: 24px; padding-bottom: 16px; }
+      .lg-hero h1 { font-size: 1.6rem; margin: 0 0 4px; }
+      .lg-hero .lead { margin: 0; font-size: 0.95rem; }
+      /* kontrol ikut tema ungu */
+      .lg-wrap input[type="checkbox"], .lg-wrap input[type="range"] { accent-color: var(--accent); }
+      .lg-f.lg-color { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .lg-f.lg-color > span { margin: 0; }
+      .lg-f.lg-color input[type="color"] { width: 56px; cursor: pointer; }
+      /* preview muat satu layar, tombol unduh ikut kelihatan */
+      @media (min-width: 900px) {
+        .lg-main { top: 80px; }
+        #cv { max-height: calc(100vh - 290px); }
+        #out { width: auto; max-width: 100%; max-height: 60vh; margin-left: auto; margin-right: auto; }
+      }
+      @media (max-width: 899px) {
+        #cv { max-height: 46vh; }
+      }
     </style>
   </head>
   <body>
@@ -80,11 +97,10 @@
     </header>
 
     <main>
-      <section class="catalog-hero">
+      <section class="catalog-hero lg-hero">
         <div class="container">
-          <span class="eyebrow">Alat Streamer</span>
-          <h1>Gift Layout Generator</h1>
-          <p class="lead">Pilih gift, atur grid, orientasi, dan warna, lalu unduh sebagai PNG. Hasilnya bisa dipasang sebagai gambar di OBS atau TikTok LIVE Studio.</p>
+          <h1>Layout Gift Generator</h1>
+          <p class="lead">Susun gift jadi gambar PNG untuk OBS atau TikTok LIVE Studio.</p>
           <p class="empty" id="err" hidden></p>
         </div>
       </section>
@@ -117,7 +133,7 @@
 
           <details class="lg-card" id="boxText" open>
             <summary>Teks dan ukuran</summary>
-            <label class="lg-f"><span>Warna teks</span><input type="color" id="color" /></label>
+            <label class="lg-f lg-color"><span>Warna teks</span><input type="color" id="color" /></label>
             <label class="lg-chk"><input type="checkbox" id="showName" /> Tampilkan nama gift</label>
             <label class="lg-chk"><input type="checkbox" id="showCoin" /> Tampilkan jumlah coin</label>
             <label class="lg-f"><span>Ukuran ikon: <b id="iconPct-v"></b>%</span><input type="range" id="iconPct" min="40" max="100" /></label>
