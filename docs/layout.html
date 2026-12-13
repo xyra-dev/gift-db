@@ -427,7 +427,7 @@
       var nm = document.createElement('div'); nm.className = 'lg-name';
       nm.textContent = g ? g.displayName : 'Slot ' + (i + 1) + ': belum dipilih';
       var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'lg-in';
-      inp.placeholder = 'Tulisan, misal: tidak bisa gerak 8 detik'; inp.maxLength = 80; inp.value = s.text || '';
+      inp.placeholder = 'Contoh: Balik BC, Respawn, Hold Jump'; inp.maxLength = 80; inp.value = s.text || '';
       inp.oninput = function () { s.text = inp.value; redraw(); };
       col.appendChild(nm); col.appendChild(inp); row.appendChild(th); row.appendChild(col); box.appendChild(row);
     })(i);
