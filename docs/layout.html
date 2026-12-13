@@ -19,6 +19,15 @@
       }
       .lg-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
       .lg-card h2 { font-size: 1rem; margin: 0 0 12px; }
+      .lg-card summary { cursor: pointer; font-size: 1rem; font-weight: 700; }
+      .lg-card[open] summary { margin-bottom: 12px; }
+      @media (max-width: 899px) {
+        .lg-wrap { display: flex; flex-direction: column; }
+        .lg-main { order: -1; }
+        .catalog-hero .lead { display: none; }
+        #cv { max-height: 46vh; }
+        #out { width: auto; max-width: 100%; max-height: 46vh; margin-left: auto; margin-right: auto; }
+      }
       .lg-f { display: block; margin: 0 0 12px; }
       .lg-f > span { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
       .lg-f select, .lg-f input[type="text"], .lg-in { width: 100%; background: var(--bg-soft); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; }
@@ -79,8 +88,8 @@
 
       <div class="container lg-wrap">
         <div class="lg-side">
-          <div class="lg-card">
-            <h2>Kanvas</h2>
+          <details class="lg-card" id="boxCanvas" open>
+            <summary>Kanvas</summary>
             <div class="lg-2">
               <label class="lg-f"><span>Orientasi</span>
                 <select id="size">
@@ -100,27 +109,18 @@
               <label class="lg-f"><span>Kolom</span><select id="cols"></select></label>
               <label class="lg-f"><span>Baris</span><select id="rows"></select></label>
             </div>
-            <div class="lg-2">
-              <label class="lg-f"><span>Background</span>
-                <select id="bgMode">
-                  <option value="transparent">Transparan</option>
-                  <option value="color">Warna</option>
-                </select>
-              </label>
-              <label class="lg-f"><span>Warna background</span><input type="color" id="bg" /></label>
-            </div>
             <label class="lg-f"><span>Judul (opsional)</span><input type="text" id="title" maxlength="60" placeholder="Contoh: Gift Challenge" /></label>
-          </div>
+          </details>
 
-          <div class="lg-card">
-            <h2>Teks dan ukuran</h2>
+          <details class="lg-card" id="boxText" open>
+            <summary>Teks dan ukuran</summary>
             <label class="lg-f"><span>Warna teks</span><input type="color" id="color" /></label>
             <label class="lg-chk"><input type="checkbox" id="showName" /> Tampilkan nama gift</label>
+            <label class="lg-chk"><input type="checkbox" id="showCoin" /> Tampilkan jumlah coin</label>
             <label class="lg-f"><span>Ukuran ikon: <b id="iconPct-v"></b>%</span><input type="range" id="iconPct" min="40" max="100" /></label>
             <label class="lg-f"><span>Ukuran teks: <b id="textPx-v"></b> px</span><input type="range" id="textPx" min="20" max="90" /></label>
-            <label class="lg-f"><span>Outline teks: <b id="outline-v"></b> px</span><input type="range" id="outline" min="0" max="12" /></label>
             <label class="lg-f"><span>Jarak antar slot: <b id="gap-v"></b> px</span><input type="range" id="gap" min="0" max="80" /></label>
-          </div>
+          </details>
 
           <div class="lg-card">
             <h2>Slot gift</h2>
@@ -181,9 +181,10 @@
   var SIZES = { v: [1080, 1920], h: [1920, 1080], s: [1080, 1080] };
   var KEY = 'gift-db:layout';
   var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+  var OUTLINE = 5; // garis tepi teks supaya tetap terbaca di latar transparan
   var DEF = {
-    size: 'v', cols: 2, rows: 3, iconPos: 'left', bgMode: 'transparent', bg: '#0b0716',
-    color: '#ffffff', title: '', showName: true, iconPct: 90, textPx: 44, outline: 5, gap: 24, slots: []
+    size: 'v', cols: 2, rows: 3, iconPos: 'left',
+    color: '#ffffff', title: '', showName: true, showCoin: false, iconPct: 90, textPx: 44, gap: 24, slots: []
   };
   var S = {}, gifts = [], byId = {}, imgs = {}, pickIdx = -1, shown = 0, matches = [];
   var $ = function (id) { return document.getElementById(id); };
@@ -204,13 +205,12 @@
     if (!SIZES[S.size]) S.size = 'v';
     S.cols = clamp(S.cols, 1, 6); S.rows = clamp(S.rows, 1, 6);
     S.iconPct = clamp(S.iconPct, 40, 100); S.textPx = clamp(S.textPx, 20, 90);
-    S.outline = clamp(S.outline, 0, 12); S.gap = clamp(S.gap, 0, 80);
+    S.gap = clamp(S.gap, 0, 80);
     if (S.iconPos !== 'top') S.iconPos = 'left';
-    if (S.bgMode !== 'color') S.bgMode = 'transparent';
-    if (!isHex(S.bg)) S.bg = DEF.bg;
     if (!isHex(S.color)) S.color = DEF.color;
     S.title = String(S.title || '').slice(0, 60);
     S.showName = !!S.showName;
+    S.showCoin = !!S.showCoin;
     S.slots = S.slots.map(function (s) {
       return { id: s && typeof s.id === 'string' ? s.id : null, text: String((s && s.text) || '').slice(0, 80) };
     });
@@ -276,9 +276,37 @@
     x.textAlign = align;
     for (i = 0; i < f.lines.length; i++) {
       cy = y + f.lh * i + f.lh / 2;
-      if (S.outline > 0) { x.lineWidth = S.outline * 2; x.strokeText(f.lines[i], px, cy); }
+      x.lineWidth = OUTLINE * 2; x.strokeText(f.lines[i], px, cy);
       x.fillText(f.lines[i], px, cy);
     }
+  }
+
+  /* ---------- badge coin (ikon digambar sendiri: emoji koin tidak ada di semua perangkat) ---------- */
+  function coinBadge(x, coin, maxW) {
+    var label = Number(coin).toLocaleString('id-ID'), size = Math.round(S.textPx * 0.62), w;
+    for (;;) {
+      x.font = '700 ' + size + 'px ' + FONT;
+      w = x.measureText(label).width + size * 2.5;
+      if (w <= maxW || size <= 12) return { coin: true, label: label, size: size, w: w, lh: size * 1.9, lines: [label], alpha: 1 };
+      size -= 2;
+    }
+  }
+  function paintCoin(x, b, px, y, align) {
+    var h = b.size * 1.6, r = h / 2, l = align === 'center' ? px - b.w / 2 : px, t = y + (b.lh - h) / 2, mid = t + r, ix = l + b.size;
+    x.save();
+    x.beginPath();
+    x.arc(l + r, mid, r, Math.PI / 2, Math.PI * 1.5);
+    x.arc(l + b.w - r, mid, r, Math.PI * 1.5, Math.PI / 2);
+    x.closePath();
+    x.fillStyle = 'rgba(0,0,0,0.92)'; x.fill();
+    x.lineWidth = 2; x.strokeStyle = 'rgba(251,191,36,0.6)'; x.stroke();
+    x.beginPath(); x.arc(ix, mid, b.size * 0.45, 0, Math.PI * 2);
+    x.fillStyle = '#fbbf24'; x.fill();
+    x.beginPath(); x.arc(ix, mid, b.size * 0.27, 0, Math.PI * 2);
+    x.lineWidth = Math.max(1, b.size * 0.09); x.strokeStyle = '#b45309'; x.stroke();
+    x.fillStyle = '#fde68a'; x.textAlign = 'left'; x.font = '700 ' + b.size + 'px ' + FONT;
+    x.fillText(b.label, ix + b.size * 0.75, mid);
+    x.restore();
   }
 
   /* ---------- gambar utama ---------- */
@@ -291,8 +319,10 @@
       tx = cx + isz + 16; tw = Math.max(20, cw - isz - 16); ty = cy; th = ch; align = 'left';
     } else {
       isz = Math.min(cw, ch * 0.62) * S.iconPct / 100;
-      ix = cx + (cw - isz) / 2; iy = cy;
-      tx = cx + cw / 2; tw = cw; ty = cy + isz + 12; th = Math.max(24, ch - isz - 12); align = 'center';
+      // tulisan menempel di bawah ikon, lalu keduanya ditaruh di tengah slot (tinggi teks dipatok supaya ikon sejajar)
+      th = Math.max(24, Math.min(ch - isz - 12, S.textPx * 1.18 * (3 + (S.showName ? 0.6 : 0) + (S.showCoin ? 1 : 0))));
+      ix = cx + (cw - isz) / 2; iy = cy + Math.max(0, (ch - isz - 12 - th) / 2);
+      tx = cx + cw / 2; tw = cw; ty = iy + isz + 12; align = 'center';
     }
     c = g && g.image ? imgs[g.image] : null;
     if (c && c.done && !c.err) {
@@ -304,6 +334,9 @@
       x.save(); x.fillStyle = 'rgba(192,132,252,0.9)'; x.textAlign = 'center'; x.font = '700 ' + Math.round(isz * 0.4) + 'px ' + FONT;
       x.fillText('+', ix + isz / 2, iy + isz / 2); x.restore();
     }
+    if (S.showCoin && g) {
+      f = coinBadge(x, g.coin, tw); blocks.push(f); total += f.lh;
+    }
     if (S.showName && g) {
       f = fit(x, g.displayName, tw, th * 0.3, Math.round(S.textPx * 0.62), 700);
       f.alpha = 0.85; blocks.push(f); total += f.lines.length * f.lh;
@@ -312,10 +345,10 @@
       f = fit(x, s.text, tw, Math.max(20, th - total), S.textPx, 800);
       f.alpha = 1; blocks.push(f); total += f.lines.length * f.lh;
     }
-    y = ty + (th - total) / 2;
+    y = left ? ty + (th - total) / 2 : ty;
     for (j = 0; j < blocks.length; j++) {
       x.globalAlpha = blocks[j].alpha;
-      paint(x, blocks[j], tx, y, align);
+      if (blocks[j].coin) paintCoin(x, blocks[j], tx, y, align); else paint(x, blocks[j], tx, y, align);
       y += blocks[j].lines.length * blocks[j].lh;
     }
     x.globalAlpha = 1;
@@ -325,7 +358,6 @@
     var d = SIZES[S.size], W = d[0], H = d[1], x = cv.getContext('2d');
     cv.width = W; cv.height = H;
     x.clearRect(0, 0, W, H);
-    if (S.bgMode === 'color') { x.fillStyle = S.bg; x.fillRect(0, 0, W, H); }
     x.textBaseline = 'middle'; x.lineJoin = 'round'; x.miterLimit = 2;
     x.fillStyle = S.color; x.strokeStyle = lum(S.color) > 0.5 ? '#000000' : '#ffffff';
     var m = Math.round(Math.min(W, H) * 0.04), top = m, f, n = S.cols * S.rows, g = S.gap, i;
@@ -439,22 +471,22 @@
     if (el.tagName === 'SELECT') el.onchange = h; else el.oninput = h;
   }
   function gridChanged() { fixSlots(); renderSlots(); }
-  function bgChanged() { $('bg').disabled = S.bgMode !== 'color'; }
 
   function init() {
     var i, o;
     load(); fixSlots();
+    if (window.innerWidth < 900) { $('boxCanvas').removeAttribute('open'); $('boxText').removeAttribute('open'); } // di HP dilipat dulu
     for (i = 1; i <= 6; i++) {
       o = document.createElement('option'); o.value = i; o.textContent = i; $('cols').appendChild(o);
       o = document.createElement('option'); o.value = i; o.textContent = i; $('rows').appendChild(o);
     }
     bind('size', 'size', false); bind('iconPos', 'iconPos', false);
     bind('cols', 'cols', true, gridChanged); bind('rows', 'rows', true, gridChanged);
-    bind('bgMode', 'bgMode', false, bgChanged); bind('bg', 'bg', false);
     bind('title', 'title', false); bind('color', 'color', false);
     bind('iconPct', 'iconPct', true); bind('textPx', 'textPx', true);
-    bind('outline', 'outline', true); bind('gap', 'gap', true);
-    bgChanged();
+    bind('gap', 'gap', true);
+    $('showCoin').checked = S.showCoin;
+    $('showCoin').onchange = function () { S.showCoin = $('showCoin').checked; redraw(); };
     $('showName').checked = S.showName;
     $('showName').onchange = function () { S.showName = $('showName').checked; redraw(); };
     $('dl').onclick = exportPng;

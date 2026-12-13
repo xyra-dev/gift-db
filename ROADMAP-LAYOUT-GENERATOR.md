@@ -1,6 +1,6 @@
 # Roadmap — Gift Layout Generator
 
-Halaman web untuk menyusun gift TikTok LIVE menjadi layout PNG (vertikal/horizontal, grid bebas, background transparan atau warna). Target pengguna: streamer yang memakai Xyra Streamer Hub.
+Halaman web untuk menyusun gift TikTok LIVE menjadi layout PNG (vertikal/horizontal, grid bebas, background transparan). Target pengguna: streamer yang memakai Xyra Streamer Hub.
 
 - **File:** `docs/layout.html` (satu file, CSS dan JS inline, memakai `./gifts.json` dan `./style.css` dari situs yang sama)
 - **Dibuat:** 2026-12-13
@@ -23,10 +23,11 @@ Halaman web untuk menyusun gift TikTok LIVE menjadi layout PNG (vertikal/horizon
 - [x] Orientasi: vertikal 1080×1920, horizontal 1920×1080, kotak 1080×1080
 - [x] Grid kolom 1–6 × baris 1–6
 - [x] Posisi ikon: kiri atau atas tulisan
-- [x] Background transparan atau warna
+- [x] Background selalu transparan
+- [x] Badge jumlah coin (opsional)
 - [x] Pemilih gift (cari nama/ID, muat 60 per halaman, kosongkan slot)
 - [x] Tulisan per slot, opsi tampilkan nama gift, judul opsional
-- [x] Warna teks, ukuran ikon, ukuran teks, outline (hitam/putih otomatis), jarak antar slot
+- [x] Warna teks, ukuran ikon, ukuran teks, jarak antar slot; garis tepi teks otomatis
 - [x] Teks otomatis dikecilkan agar muat di slot
 - [x] Unduh PNG + fallback gambar untuk tekan-lama di HP
 - [x] Setelan tersimpan otomatis, tombol Atur ulang
@@ -42,6 +43,7 @@ Halaman web untuk menyusun gift TikTok LIVE menjadi layout PNG (vertikal/horizon
 ## Usulan pengembangan (belum diputuskan)
 
 **Fase 2 — kenyamanan**
+- Template siap pakai (termasuk background), pengganti pengaturan warna background
 - Tukar/geser urutan slot (tombol naik/turun atau drag)
 - Duplikat tulisan ke slot lain, atau isi massal
 - Kotak/panel semi-transparan di belakang tiap slot
