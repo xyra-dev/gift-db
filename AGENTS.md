@@ -78,6 +78,7 @@ Entri di-dedupe per `name`, diurutkan `coin` naik → `displayName` → `name`.
   (tidak ada backend).
 - Filter disimpan di URL hash (`#q=...&coin=...&sort=...`) — pertahankan format ini.
 - Preview lokal: `npm run web` (port via env `PORT`, bind 127.0.0.1, guard path traversal).
+- `docs/layout.html` adalah halaman mandiri (Gift Layout Generator), bukan bagian `app.js`. Tetap ikuti aturan kompatibilitas di bawah (classic script, tanpa `?.`/`??`). Jangan buka lewat `file:///` (fetch `gifts.json` diblokir); pakai `npm run web`.
 - Kompatibilitas HP: `docs/app.js` dimuat sebagai **classic script** (`<script defer>`), bukan ES module.
   Jangan ubah ke `type="module"`. Hindari juga optional chaining (`?.`), nullish (`??`),
   `replaceChildren`, CSS `aspect-ratio`, dan properti `translate` — sudah diganti versi yang aman
@@ -92,11 +93,12 @@ Entri di-dedupe per `name`, diurutkan `coin` naik → `displayName` → `name`.
 
 - Jangan isi `data/gifts.json` dengan data karangan; hanya hasil run nyata.
 - Jangan mengubah/menghapus `node_modules` atau menambah dependency tanpa perlu.
-- Jangan menyentuh hal di luar `C:\Dev_Ex\Projek\gift-db` (termasuk perangkat HP/Redmi, ADB, folder lain).
+- Jangan menyentuh hal di luar `C:\Dev_Ex\Projek\Xyra Streamer Hub\gift-db` (termasuk perangkat HP/Redmi, ADB, folder lain).
 - Kalau `gift/list/` berubah format atau unsigned request diblokir, catat di sini + README.
 
 ## Status terakhir
 
+- 2026-12-13: Halaman baru `docs/layout.html` (Gift Layout Generator): susun gift jadi PNG (grid kolom×baris 1–6, vertikal/horizontal/kotak, background transparan/warna, teks per slot). Satu file HTML (JS dan CSS khusus inline, classic script), memakai `./gifts.json` dan `./style.css` (kalau `style.css` berubah, naikkan `?v=` di `layout.html` juga). Export PNG sudah dicoba pemilik dan berhasil. CDN gambar mengirim `Access-Control-Allow-Origin: *`; gambar wajib dimuat dengan `crossOrigin="anonymous"` (sebelum `src`) + `no-referrer`. Belum ada di navbar. Roadmap: `ROADMAP-LAYOUT-GENERATOR.md`.
 - 2026-11-26: Integrasi visual dan navigasi dengan Xyra Streamer Hub (`xyra-streamer-hub`):
   - Navbar disamakan persis dengan menu Xyra Streamer Hub (Home, Cara Pakai, Download, FAQ, Changelog, Katalog Gift).
   - Tema diubah ke tema gelap aksen ungu Xyra Studio (`#050508`, logo Xyra Studio di `docs/assets/logo.png`).
